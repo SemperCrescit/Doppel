@@ -71,7 +71,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
+import eu.faircode.xlua.FadeText as Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -111,7 +111,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import eu.faircode.xlua.FadeAlertDialogBuilder as MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import kotlin.enums.enumEntries
 import java.text.NumberFormat

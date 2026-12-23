@@ -43,8 +43,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.Lifecycle;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-
 import java.lang.ref.WeakReference;
 import java.util.function.Supplier;
 
@@ -162,7 +160,7 @@ public abstract class ActivityBase extends AppCompatActivity {
 
     // Discard changes which are not saved, or keep them
     protected void confirmDiscard(Runnable onDiscard, @Nullable Runnable onKeep) {
-        track(new MaterialAlertDialogBuilder(this)
+        track(new FadeAlertDialogBuilder(this)
                 .setMessage(R.string.msg_discard_changes)
                 .setPositiveButton(R.string.title_discard, (dialog, which) -> onDiscard.run())
                 .setNegativeButton(android.R.string.cancel, (dialog, which) -> {

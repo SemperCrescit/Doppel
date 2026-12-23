@@ -169,6 +169,7 @@ final class Ui {
             // A message which waits for its action would stay for good without it
             if (action != null)
                 snackbar.setDuration(activity != started && duration == Snackbar.LENGTH_INDEFINITE ? ERROR_DURATION : duration);
+            FadeTextView.install(snackbar.getView());
             snackbar.show();
         });
     }
@@ -212,7 +213,7 @@ final class Ui {
             Dialog shown = skew.get();
             if (activity == null || activity.isFinishing() || (shown != null && shown.isShowing()))
                 return;
-            AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
+            AlertDialog dialog = new FadeAlertDialogBuilder(activity)
                     .setMessage(message)
                     .setPositiveButton(android.R.string.ok, null)
                     .create();
@@ -296,7 +297,7 @@ final class Ui {
         int year = Calendar.getInstance().get(Calendar.YEAR);
         String years = (year > 2026 ? "2026-" + year : "2026");
         tvText.setText(Html.fromHtml(context.getString(R.string.title_license, years), Html.FROM_HTML_MODE_LEGACY));
-        return new MaterialAlertDialogBuilder(context)
+        return new FadeAlertDialogBuilder(context)
                 .setTitle(R.string.app_name)
                 .setView(view);
     }
@@ -344,7 +345,7 @@ final class Ui {
 
     // The button names the action, like Delete, so an action which cannot be undone is not confirmed with OK
     static AlertDialog areYouSure(Context context, CharSequence question, @StringRes int positive, Runnable onSure) {
-        return new MaterialAlertDialogBuilder(context)
+        return new FadeAlertDialogBuilder(context)
                 .setMessage(question)
                 .setPositiveButton(positive, (dialog, which) -> onSure.run())
                 .setNegativeButton(android.R.string.cancel, null)

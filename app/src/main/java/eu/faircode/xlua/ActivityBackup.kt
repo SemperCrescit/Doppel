@@ -57,7 +57,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
-import androidx.compose.material3.Text
+import eu.faircode.xlua.FadeText as Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberSwipeToDismissBoxState
@@ -91,7 +91,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import eu.faircode.xlua.FadeAlertDialogBuilder as MaterialAlertDialogBuilder
 import java.text.NumberFormat
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -764,10 +764,8 @@ internal fun showRestored(context: Context, theme: String?): AlertDialog? {
         .show()
 }
 
-// At most a few names, which can be many, like the apps of another device
+// Keep the names intact; the dialog scrolls long results rather than replacing names with an ellipsis.
 private fun names(context: Context, names: List<String>): String {
-    val max = 5
     val separator = context.getString(R.string.title_list_separator)
-    val shown = names.take(max).joinToString(separator)
-    return if (names.size > max) shown + separator + "…" else shown
+    return names.joinToString(separator)
 }

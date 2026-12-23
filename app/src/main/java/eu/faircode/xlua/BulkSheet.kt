@@ -51,7 +51,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Text
+import eu.faircode.xlua.FadeText as Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
@@ -258,7 +258,7 @@ private fun BulkQuestion(
     onConfirm: () -> Unit
 ) {
     val separator = stringResource(R.string.title_list_separator)
-    val names = apps.joinToString(separator, limit = 6, truncated = "…") { it.getLabel() }
+    val names = apps.joinToString(separator) { it.getLabel() }
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(painterResource(if (assign) R.drawable.ic_add else R.drawable.ic_delete), null) },
@@ -299,7 +299,8 @@ private fun BulkQuestion(
                     if (assign) pluralStringResource(R.plurals.msg_bulk_to, apps.size, apps.size, names)
                     else pluralStringResource(R.plurals.msg_bulk_from, apps.size, apps.size, names),
                     Modifier.padding(top = 16.dp),
-                    style = MaterialTheme.typography.bodyMedium
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 6
                 )
             }
         },
